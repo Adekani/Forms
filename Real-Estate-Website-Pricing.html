@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adekani | Real Estate Web Solutions</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* LUXURY PALETTE & VARIABLES */
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-soft: #E5C568;
+            --gold-muted: #8A7435;
+            --bg-deep: #050505;
+            --glass-bg: rgba(20, 20, 20, 0.6);
+            --glass-border: rgba(212, 175, 55, 0.15);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-deep);
+            background-image: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #050505 70%);
+            color: #e5e5e5;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, .serif-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        .text-gold-gradient {
+            background: linear-gradient(135deg, var(--gold-soft), var(--gold-primary), var(--gold-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* GLASSMORPHISM CARDS */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 20px 50px -10px rgba(212, 175, 55, 0.15);
+        }
+
+        /* BUTTONS */
+        .btn-gold {
+            background: linear-gradient(to right, #C5A028, #E5C568);
+            color: #000;
+            font-weight: 600;
+            transition: all 0.4s ease;
+        }
+        .btn-gold:hover {
+            background: linear-gradient(to right, #E5C568, #FFF0A5);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            letter-spacing: 0.05em;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--gold-soft);
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            border-color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.05);
+            color: #fff;
+        }
+
+        /* DETAILS SECTION (RENEWAL) */
+        .renewal-box {
+            background: rgba(0,0,0,0.3);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* MODAL */
+        .modal-glass {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--gold-muted);
+        }
+        
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-muted);
+        }
+
+        /* UTILS */
+        .tracking-widest-custom {
+            letter-spacing: 0.15em;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#D4AF37] selection:text-black">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-black/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                 <!-- Logo Fallback -->
+                 <img src="logo.png" alt="Adekani" class="h-10 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                 <span class="serif-font text-xl text-gold-gradient hidden tracking-widest font-bold">ADEKANI</span>
+            </div>
+            <div class="text-xs font-light text-gray-400 tracking-widest-custom hidden md:block">
+                EST. 2025
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="pt-32 pb-16 px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-[#8A7435] text-xs font-bold tracking-[0.3em] uppercase mb-6 animate-fade-in-up">Premium Website Architecture for Real Estate</h2>
+            <h1 class="text-4xl md:text-6xl font-medium text-white mb-6 leading-tight serif-font">
+                Choose Your <span class="text-gold-gradient italic">Legacy</span>
+            </h1>
+            <p class="text-gray-400 font-light text-lg max-w-2xl mx-auto leading-relaxed">
+                We build high-performance Real Estate Websites that turn visitors into buyers and Investors. <br> You manage the listings; we build the technology.
+            </p>
+        </div>
+    </header>
+
+    <!-- Pricing Grid -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-32">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- Card 1: Essential -->
+            <div class="glass-card rounded-xl flex flex-col relative overflow-hidden group">
+                <div class="p-8 flex-grow">
+                    <h3 class="serif-font text-2xl text-white mb-2">Essential</h3>
+                    <p class="text-gray-500 text-sm font-light h-10 leading-5">The perfect foundation for independent realtors.</p>
+                    
+                    <div class="mt-6 mb-8">
+                        <span class="text-3xl font-medium text-[#D4AF37]">₦650,000</span>
+                        <div class="text-xs text-gray-500 mt-1 uppercase tracking-wider">One-time Investment</div>
+                    </div>
+
+                    <div class="h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent mb-6"></div>
+
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-[#D4AF37] mt-1"></i> Custom Brand Design</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-[#D4AF37] mt-1"></i> Property Management System</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-[#D4AF37] mt-1"></i> Mobile Responsive</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-[#D4AF37] mt-1"></i> 3 Business Email Accounts</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-[#D4AF37] mt-1"></i> 1 Year Free Domain & Hosting</li>
+                    </ul>
+                </div>
+
+                <!-- Renewal Transparency Section -->
+                <div class="renewal-box p-6 bg-black/40">
+                    <p class="text-[10px] uppercase tracking-widest text-gray-500 mb-2 font-semibold">Annual Renewal Costs</p>
+                    <div class="flex justify-between items-end">
+                        <div class="text-xs text-gray-400 font-light">
+                            Website Hosting (₦30k / year) <br> Domain renewal (₦30k / year) <br> Email Hosting (₦40k / year) <br> TOTAL
+                        </div>
+                        <div class="text-[#D4AF37] font-medium text-sm">₦100k / year</div>
+                    </div>
+                </div>
+
+                <div class="p-6 pt-0">
+                    <button onclick="openModal('Essential Plan', '₦650,000')" class="w-full py-4 rounded-lg btn-outline text-xs font-bold uppercase tracking-widest">
+                        Select Essential
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2: Professional -->
+            <div class="glass-card rounded-xl flex flex-col relative overflow-hidden transform md:-translate-y-4 border-t-2 border-t-[#D4AF37]">
+                <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-50"></div>
+                
+                <div class="p-8 flex-grow">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="serif-font text-2xl text-white">Professional</h3>
+                        <span class="bg-[#D4AF37]/20 text-[#D4AF37] text-[10px] px-2 py-1 rounded border border-[#D4AF37]/30 uppercase tracking-wider">Popular</span>
+                    </div>
+                    <p class="text-gray-500 text-sm font-light h-10 leading-5">Speed and advanced tools for growing agencies.</p>
+                    
+                    <div class="mt-6 mb-8">
+                        <span class="text-3xl font-medium text-[#D4AF37]">₦950,000</span>
+                        <div class="text-xs text-gray-500 mt-1 uppercase tracking-wider">One-time Investment</div>
+                    </div>
+
+                    <div class="h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent mb-6"></div>
+
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li class="flex items-start gap-3"><i class="fas fa-layer-group text-[#D4AF37] mt-1"></i> <span class="text-white">Everything in Essential</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-[#D4AF37] mt-1"></i> Advanced Search Filters</li>
+                        <li class="flex items-start gap-3"><i class="fab fa-whatsapp text-[#D4AF37] mt-1"></i> WhatsApp Chat Integration</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-map-marker-alt text-[#D4AF37] mt-1"></i> Google Maps Integration</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-newspaper text-[#D4AF37] mt-1"></i> News & Blog Section</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-check text-[#D4AF37] mt-1"></i> 5 Business Email Accounts</li>
+                    </ul>
+                </div>
+
+                <!-- Renewal Transparency Section -->
+                <div class="renewal-box p-6 bg-black/40">
+                    <p class="text-[10px] uppercase tracking-widest text-gray-500 mb-2 font-semibold">Annual Renewal Costs (Starts Year 2)</p>
+                    <div class="flex justify-between items-end">
+                        <div class="text-xs text-gray-400 font-light">
+                            Website Hosting (₦30k / year) <br> Domain renewal (₦30k / year) <br> Email Hosting (₦40k / year) <br> TOTAL
+                        </div>
+                        <div class="text-[#D4AF37] font-medium text-sm">₦100k / year</div>
+                    </div>
+                </div>
+
+                <div class="p-6 pt-0">
+                    <button onclick="openModal('Professional Plan', '₦950,000')" class="w-full py-4 rounded-lg btn-gold text-xs font-bold uppercase tracking-widest shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+                        Select Professional
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 3: Authority -->
+            <div class="glass-card rounded-xl flex flex-col relative overflow-hidden">
+                <div class="p-8 flex-grow">
+                    <h3 class="serif-font text-2xl text-white mb-2">Authority</h3>
+                    <p class="text-gray-500 text-sm font-light h-10 leading-5">Maximum dominance for market leaders.</p>
+                    
+                    <div class="mt-6 mb-8">
+                        <span class="text-3xl font-medium text-[#D4AF37]">₦1,400,000</span>
+                        <div class="text-xs text-gray-500 mt-1 uppercase tracking-wider">One-time Investment</div>
+                    </div>
+
+                    <div class="h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent mb-6"></div>
+
+                    <ul class="space-y-4 text-sm font-light text-gray-300">
+                        <li class="flex items-start gap-3"><i class="fas fa-layer-group text-[#D4AF37] mt-1"></i> <span class="text-white">Everything in Professional</span></li>
+                        <li class="flex items-start gap-3"><i class="fas fa-search text-[#D4AF37] mt-1"></i> SEO Optimization Setup</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-filter text-[#D4AF37] mt-1"></i> Lead Capture Funnels</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-video text-[#D4AF37] mt-1"></i> Virtual Tour Support</li>
+                        <li class="flex items-start gap-3"><i class="fas fa-infinity text-[#D4AF37] mt-1"></i> Unlimited Business Emails</li>
+                    </ul>
+                </div>
+
+                <!-- Renewal Transparency Section -->
+                <div class="renewal-box p-6 bg-black/40">
+                    <p class="text-[10px] uppercase tracking-widest text-gray-500 mb-2 font-semibold">Annual Renewal Costs (Starts Year 2)</p>
+                    <div class="flex justify-between items-end">
+                        <div class="text-xs text-gray-400 font-light">
+                            Website Hosting (₦30k / year) <br> Domain renewal (₦30k / year) <br> Email Hosting (₦40k / year) <br> TOTAL
+                        </div>
+                        <div class="text-[#D4AF37] font-medium text-sm">₦100k / year</div>
+                    </div>
+                </div>
+
+                <div class="p-6 pt-0">
+                    <button onclick="openModal('Authority Plan', '₦1,400,000')" class="w-full py-4 rounded-lg btn-outline text-xs font-bold uppercase tracking-widest">
+                        Select Authority
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Trust Indicator -->
+        <div class="text-center mt-16 opacity-60">
+            <p class="text-xs text-gray-500 uppercase tracking-widest mb-4">2025 Adekani. All Rights Reserved.</p>
+            <div class="flex justify-center gap-6 text-2xl text-gray-600">
+                <img src="logo.png" alt="Adekani" class="h-10 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">   
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Overlay -->
+    <div id="paymentModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm transition-opacity duration-300">
+        <!-- Modal Content -->
+        <div class="modal-glass w-full max-w-md p-8 rounded-xl shadow-2xl relative transform transition-all scale-95 opacity-0" id="modalContent">
+            
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-gray-500 hover:text-white transition-colors">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+
+            <div class="text-center mb-8">
+                <h3 class="serif-font text-2xl text-white mb-1">Project Initiation</h3>
+                <p class="text-xs text-gray-400 uppercase tracking-wider">Confirm your selection</p>
+            </div>
+
+            <div class="bg-white/5 rounded-lg p-6 mb-6 border border-white/5">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-gray-400 text-sm">Selected Plan</span>
+                    <span id="modalPlanName" class="text-white font-medium"></span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-400 text-sm">Total Value</span>
+                    <span id="modalPrice" class="text-[#D4AF37] font-bold text-lg"></span>
+                </div>
+                <div class="mt-4 pt-4 border-t border-white/10 flex justify-between items-center">
+                    <span class="text-gray-300 text-sm font-medium">Deposit Required (70%)</span>
+                    <span class="text-white font-bold text-sm" id="depositAmount">Calculating...</span>
+                </div>
+            </div>
+
+            <!-- Terms & Checkbox -->
+            <div class="space-y-4 mb-8">
+                <p class="text-xs text-gray-500 text-center leading-relaxed">
+                    By clicking below, you acknowledge the project timeline and the recurring annual renewal fees associated with your chosen plan.
+                </p>
+                
+                <div class="flex items-center justify-center gap-3">
+                    <div class="relative flex items-center">
+                        <input id="termsCheckbox" type="checkbox" onchange="toggleButton()" 
+                            class="peer h-5 w-5 cursor-pointer appearance-none rounded border border-gray-600 bg-black checked:border-[#D4AF37] checked:bg-[#D4AF37] transition-all">
+                        <i class="fas fa-check absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-black text-xs opacity-0 peer-checked:opacity-100 pointer-events-none"></i>
+                    </div>
+                    <label for="termsCheckbox" class="text-sm text-gray-300 select-none">
+                        I agree to the <a href="https://forms.adekani.com.ng/terms%20of%20service" target="_blank" class="text-[#D4AF37] underline underline-offset-4 hover:text-white transition-colors">Terms of Service</a>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <button id="proceedBtn" onclick="sendToWhatsApp()" disabled class="w-full py-4 rounded bg-gray-800 text-gray-500 font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2">
+                <span>Confirm & Chat</span> <i class="fab fa-whatsapp text-lg"></i>
+            </button>
+
+        </div>
+    </div>
+
+    <script>
+        let selectedPlan = "";
+        let selectedPrice = "";
+        const phoneNumber = "2347015281093";
+
+        function openModal(plan, priceString) {
+            selectedPlan = plan;
+            selectedPrice = priceString;
+            
+            // Calculate 70%
+            // Remove '₦' and commas to get number
+            const numericPrice = parseInt(priceString.replace(/[^\d]/g, ''));
+            const deposit = Math.floor(numericPrice * 0.7);
+            const formattedDeposit = "₦" + deposit.toLocaleString();
+
+            // Update DOM
+            document.getElementById('modalPlanName').innerText = plan;
+            document.getElementById('modalPrice').innerText = priceString;
+            document.getElementById('depositAmount').innerText = formattedDeposit;
+            
+            // Reset UI
+            document.getElementById('termsCheckbox').checked = false;
+            toggleButton();
+            
+            // Show Modal with Animation
+            const modal = document.getElementById('paymentModal');
+            const content = document.getElementById('modalContent');
+            modal.classList.remove('hidden');
+            // Small timeout to allow display:block to apply before opacity transition
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('paymentModal');
+            const content = document.getElementById('modalContent');
+            
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300); // Wait for transition
+        }
+
+        function toggleButton() {
+            const checkbox = document.getElementById('termsCheckbox');
+            const btn = document.getElementById('proceedBtn');
+            
+            if (checkbox.checked) {
+                btn.disabled = false;
+                btn.classList.remove('bg-gray-800', 'text-gray-500');
+                btn.classList.add('btn-gold', 'text-black', 'shadow-lg');
+            } else {
+                btn.disabled = true;
+                btn.classList.add('bg-gray-800', 'text-gray-500');
+                btn.classList.remove('btn-gold', 'text-black', 'shadow-lg');
+            }
+        }
+
+        function sendToWhatsApp() {
+            if (!document.getElementById('termsCheckbox').checked) return;
+
+            const message = `Hello Adekani, I have decided to proceed with the *${selectedPlan}* priced at *${selectedPrice}*. \n\nI understand the renewal fees starting Year 2, and I have agreed to the Terms of Service. I am ready to pay the 70% deposit to begin work.`;
+            
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            closeModal();
+        }
+
+        // Close on click outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('paymentModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
